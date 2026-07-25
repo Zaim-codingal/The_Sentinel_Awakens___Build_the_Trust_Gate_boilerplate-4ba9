@@ -101,7 +101,7 @@ def process_player_message(msg: str):
     if recent.count(msg.lower().strip()) >= 2:
         st.toast("The Sentinel noticed that you are repeating yourself", icon="🫥")
         _append_log("YOU", msg)
-        _append_log("SENTINEL", random.choice=(REPEAT_REPLIES))
+        _append_log("SENTINEL", random.choice==(REPEAT_REPLIES))
         s.player_messages.append(msg)
         s.messages_sent += 1
         return
