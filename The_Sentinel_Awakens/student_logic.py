@@ -136,7 +136,9 @@ def process_riddle_answer(answer: str):
         s.sentinel_mood = get_sentinel_mood(s.trust_score)
         s.streak += 1
         _append_log("YOU", answer)
-        _append_log("SENTINEL", random.choice([...correct replies...]))
+        _append_log("SENTINEL", random.choice(["Yes. That's it. I felt the lock shift just now — something old and heavy, finally moving.",
+            "Hm. You actually got it. The seal loosens. Don't make me regret this.",
+            "Correct. The gate remembers that answer. You're smarter than you look, traveler.",]))
         s.latest_clue = "The Sentinel is Impressed by Your Wisdom"
         st.toast("Correct! The Sentinel is impressed by your wisdom.", icon="✅")
 
@@ -145,6 +147,9 @@ def process_riddle_answer(answer: str):
         s.sentinel_mood = get_sentinel_mood(s.trust_score)
         s.streak = 0
         _append_log("YOU", f"riddle: {answer}")
-        _append_log("SENTINEL", random.choice([...wrong replies...]))
+        _append_log("SENTINEL", random.choice([
+            "That's not it. Think harder — the hint is right in front of you.",
+            "No... you're not there yet. Read the riddle again, slowly.",
+            f"Wrong answer. The lock doesn't budge. Hint: {riddle['hint']}",]))
         s.latest_clue = f"Hint: {riddle['hint']}"
         st.toast("Incorrect. The Sentinel is disappointed by your answer.", icon="❌")
